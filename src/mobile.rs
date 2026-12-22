@@ -53,6 +53,11 @@ pub struct NetworkWake<R: Runtime>(PluginHandle<R>);
 
 impl<R: Runtime> NetworkWake<R> {
   pub async fn watch(&self, options: WatchOptions) -> crate::Result<()> {
+    // Local Push would never run, and the stand-in on every Wi-Fi.
+    #[cfg(target_os = "ios")]
+    if options.networks.is_empty() && (!options.ethernet || cfg!(feature = "vpn-stand-in")) {
+      return Err(crate::Error::NoNetworks);
+    }
     let args = WatchArgs {
       networks: options.networks,
       ethernet: options.ethernet,

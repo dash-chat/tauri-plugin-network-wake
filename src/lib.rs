@@ -54,8 +54,8 @@ pub use tauri_plugin_network_wake_macros::{network_joined, network_wake_foregrou
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WatchOptions {
-  /// The SSIDs of the Wi-Fi networks to run on, at most 10 on iOS. On
-  /// Android, an empty list means every Wi-Fi network.
+  /// The SSIDs of the Wi-Fi networks to run on, 1 to 10 on iOS. On Android,
+  /// an empty list means every Wi-Fi network.
   pub networks: Vec<String>,
   /// Also run on wired Ethernet networks: iOS 26 and later only.
   #[serde(default)]

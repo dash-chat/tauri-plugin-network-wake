@@ -9,6 +9,9 @@ pub enum Error {
   #[cfg(mobile)]
   #[error(transparent)]
   PluginInvoke(#[from] tauri::plugin::mobile::PluginInvokeError),
+  #[cfg(target_os = "ios")]
+  #[error("no networks to watch: iOS needs their names")]
+  NoNetworks,
   #[error("network wake is only available on iOS and Android")]
   Unsupported,
 }

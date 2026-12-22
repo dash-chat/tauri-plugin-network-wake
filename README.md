@@ -10,7 +10,7 @@ push servers in between.
 |---|---|---|---|
 | iOS | Local Push Connectivity extension (`NEAppPushProvider`) | yes, in an extension process | needs Apple's `app-push-provider` entitlement |
 | iOS, `vpn-stand-in` feature | VPN On Demand extension that routes nothing | yes, in an extension process | passes the tests below on an iPhone XS Max, iOS 18.7; tried by hand on a 12 mini, iOS 26.6 |
-| Android | network callback, then a `dataSync` foreground service | yes, in the app's process | written, not yet tried on a device |
+| Android | network callback, then a `dataSync` foreground service | meant to, in a process of its own | never run, and not ready: see below |
 
 ## Use
 
@@ -77,7 +77,9 @@ example does.
   grants Local Push. Watching shows iOS's "Add VPN Configurations" prompt,
   and the VPN shows as connected while the device is on the networks.
   Switching between the two modes means deleting `gen/apple` and running
-  `tauri ios init` again.
+  `tauri ios init` again. Phones that watched networks with the stand-in
+  should `unwatch` before they get a build without it, which can no longer
+  remove its VPN configuration.
 - iOS does not tell the function which network it joined: `network` is
   `None`.
 - iOS asks the user to allow access to the local network the first time the
@@ -88,6 +90,12 @@ example does.
   the prompt out of the way at a moment that makes sense to them.
 
 ## Android
+
+**Not ready to use.** It has never run on a device, and from reading it: with
+the app closed, Android 12 and later refuse the foreground service, so the
+function runs for 8 seconds at a time; watching other networks or another
+`config` has no effect while it runs; and it is not started again when Android
+kills it.
 
 - `watch` registers a network callback with a `PendingIntent`, so Android
   wakes the app on every Wi-Fi it joins. When the network is one of the

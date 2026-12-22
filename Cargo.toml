@@ -29,4 +29,4 @@ libc = "0.2"
 
 [build-dependencies]
 tauri-plugin = { version = "2.5.1", features = ["build"] }
-tauri-ios-app-extension = { git = "https://github.com/dash-chat/tauri-ios-app-extension", rev = "050ba61306d032aa9f6811e99f7341f10ff13ec3" }
+tauri-ios-app-extension = { git = "https://github.com/dash-chat/tauri-ios-app-extension", rev = "fe2340d8105b51a195719c41e8811f72e28a402d" }

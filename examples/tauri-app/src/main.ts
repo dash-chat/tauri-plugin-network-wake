@@ -17,7 +17,8 @@ async function show(action: () => Promise<unknown>) {
 document.querySelector('#allow')!.addEventListener('click', () => show(requestPermission))
 document.querySelector('#watch')!.addEventListener('submit', (event) => {
   event.preventDefault()
-  show(() => watch({ networks: [ssid.value.trim()], config: { hub: hub.value.trim() } }))
+  const networks = [ssid.value.trim()].filter((network) => network !== '')
+  show(() => watch({ networks, config: { hub: hub.value.trim() } }))
 })
 document.querySelector('#unwatch')!.addEventListener('click', () => show(unwatch))
 document.querySelector('#status')!.addEventListener('click', () => show(status))

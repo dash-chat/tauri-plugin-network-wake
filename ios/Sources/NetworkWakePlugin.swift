@@ -79,7 +79,7 @@ class NetworkWakePlugin: Plugin {
         invoke.reject(error.localizedDescription)
         return
       }
-      let manager = managers?.first ?? NEAppPushManager()
+      let manager = managers?.first(where: \.isOurs) ?? NEAppPushManager()
       manager.localizedDescription = appName()
       manager.providerBundleIdentifier = extensionBundleId(pushTarget)
       manager.matchSSIDs = args.networks
@@ -101,7 +101,7 @@ class NetworkWakePlugin: Plugin {
         invoke.reject(error.localizedDescription)
         return
       }
-      let manager = managers?.first ?? NETunnelProviderManager()
+      let manager = managers?.first(where: \.isOurs) ?? NETunnelProviderManager()
       let tunnel = NETunnelProviderProtocol()
       tunnel.providerBundleIdentifier = extensionBundleId(tunnelTarget)
       tunnel.serverAddress = appName()
@@ -129,6 +129,8 @@ private protocol WakeManager {
 
 @available(iOS 15.0, *)
 extension NEAppPushManager: WakeManager {
+  var isOurs: Bool { providerBundleIdentifier == extensionBundleId(pushTarget) }
+
   var status: Status {
     Status(watching: isEnabled, networks: matchSSIDs, active: isActive)
   }
@@ -139,6 +141,12 @@ extension NEAppPushManager: WakeManager {
 }
 
 extension NETunnelProviderManager: WakeManager {
+  /// An app can have VPN configurations of its own.
+  var isOurs: Bool {
+    (protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier
+      == extensionBundleId(tunnelTarget)
+  }
+
   var status: Status {
     let networks = (onDemandRules ?? []).flatMap { ($0 as? NEOnDemandRuleConnect)?.ssidMatch ?? [] }
     return Status(
@@ -154,9 +162,9 @@ extension NETunnelProviderManager: WakeManager {
 @available(iOS 15.0, *)
 private func loadManager(standIn: Bool, _ loaded: @escaping (WakeManager?, Error?) -> Void) {
   if standIn {
-    NETunnelProviderManager.loadAllFromPreferences { loaded($0?.first, $1) }
+    NETunnelProviderManager.loadAllFromPreferences { loaded($0?.first(where: \.isOurs), $1) }
   } else {
-    NEAppPushManager.loadAllFromPreferences { loaded($0?.first, $1) }
+    NEAppPushManager.loadAllFromPreferences { loaded($0?.first(where: \.isOurs), $1) }
   }
 }
 

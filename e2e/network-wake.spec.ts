@@ -51,6 +51,12 @@ describe('network-wake', () => {
     await hub.stop()
   })
 
+  it('refuses to watch no network in particular', async () => {
+    await phone.openApp()
+    await byTestId('watch').click()
+    await expect(byTestId('output')).toHaveText(expect.stringContaining('no networks to watch'))
+  })
+
   it('runs the handler on a watched network', async () => {
     const ssid = await phone.ssid()
     await phone.openApp()

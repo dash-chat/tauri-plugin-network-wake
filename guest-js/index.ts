@@ -3,8 +3,8 @@ import { invoke } from '@tauri-apps/api/core'
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json }
 
 export interface WatchOptions {
-  /** The SSIDs of the Wi-Fi networks to run on, at most 10 on iOS. On Android, an empty list
-   *  means every Wi-Fi network. */
+  /** The SSIDs of the Wi-Fi networks to run on, 1 to 10 on iOS. On Android, an empty list means
+   *  every Wi-Fi network. */
   networks: string[]
   /** Also run on wired Ethernet networks: iOS 26 and later only. */
   ethernet?: boolean

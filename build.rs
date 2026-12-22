@@ -35,15 +35,17 @@ fn main() {
   #[cfg(target_os = "macos")]
   if let Some(app_group) = app_group {
     // The app needs the extension's entitlements too: it saves its configuration.
-    let updated = tauri_plugin::mobile::update_entitlements(|entitlements| {
-      for entitlement in [Entitlement::Includes(APP_GROUPS, &app_group)]
-        .into_iter()
-        .chain(extension.entitlements.iter().copied())
-      {
-        if let Err(err) = tauri_ios_app_extension::add_entitlement(entitlements, entitlement) {
-          println!("cargo:warning=Could not update the app's entitlements: {err}");
+    let updated = tauri_ios_app_extension::exclusively(|| {
+      tauri_plugin::mobile::update_entitlements(|entitlements| {
+        for entitlement in [Entitlement::Includes(APP_GROUPS, &app_group)]
+          .into_iter()
+          .chain(extension.entitlements.iter().copied())
+        {
+          if let Err(err) = tauri_ios_app_extension::add_entitlement(entitlements, entitlement) {
+            println!("cargo:warning=Could not update the app's entitlements: {err}");
+          }
         }
-      }
+      })
     });
     if let Err(err) = updated {
       println!("cargo:warning=Could not update the app's entitlements: {err}");
