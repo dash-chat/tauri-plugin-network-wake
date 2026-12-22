@@ -62,7 +62,9 @@ example does.
   (`gen/apple`), along with its Info.plist and entitlements. It also adds
   the network extension and App Group entitlements to the app. The app needs
   no setup for it, and can leave `gen/apple` out of git. When building from
-  Xcode instead of the Tauri CLI, build twice the first time.
+  Xcode instead of the Tauri CLI, build twice the first time. In an app that already
+  has an extension, the first build can stop with "Entitlements file was
+  modified during the build": build again.
 - **Local Push** (default) needs the
   `com.apple.developer.networking.networkextension: app-push-provider`
   entitlement, which Apple grants on request. Without it, signing fails,
