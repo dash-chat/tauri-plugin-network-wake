@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Network Wake</title>
+    <style>
+      body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: max(env(safe-area-inset-top), 16px) 16px 16px; }
+      form { display: flex; flex-direction: column; gap: 12px; }
+      label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+      input { font-size: 16px; padding: 8px; }
+      .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+      button { font-size: 16px; padding: 8px 12px; }
+      pre { white-space: pre-wrap; background: #f2f2f2; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Network Wake</h1>
+    <p>
+      Runs the app's Rust handler while this device is on the Wi-Fi below, also with the app
+      closed. The handler connects to the hub and shows every line it sends as a notification.
+    </p>
+    <form id="watch">
+      <label>Wi-Fi name (SSID)<input id="ssid" data-testid="ssid" autocapitalize="off" /></label>
+      <label>Hub address<input id="hub" data-testid="hub" placeholder="192.168.1.12:7799" autocapitalize="off" /></label>
+      <div class="buttons">
+        <button type="button" id="allow" data-testid="allow">Allow notifications</button>
+        <button type="submit" data-testid="watch">Watch</button>
+        <button type="button" id="unwatch" data-testid="unwatch">Unwatch</button>
+        <button type="button" id="status" data-testid="status">Status</button>
+      </div>
+    </form>
+    <pre id="output" data-testid="output"></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

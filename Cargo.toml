@@ -1,0 +1,32 @@
+[package]
+name = "tauri-plugin-network-wake"
+version = "0.1.0"
+authors = ["Dash Chat"]
+description = "Run a Tauri app's Rust code in the background while the device is on given networks, also when the app is not running."
+edition = "2021"
+rust-version = "1.80"
+license = "MIT"
+exclude = ["/examples", "/dist-js", "/guest-js", "/node_modules"]
+links = "tauri-plugin-network-wake"
+
+[features]
+# iOS only: wake through a VPN On Demand extension that routes nothing,
+# instead of the Local Push extension, whose entitlement only Apple grants.
+# For trying the plugin out on devices until that grant: it asks the user
+# to add a VPN configuration, and shows the VPN icon while on the networks.
+vpn-stand-in = []
+
+[dependencies]
+tauri = { version = "2.9.2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tauri-plugin-network-wake-macros = { path = "macros" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+libc = "0.2"
+
+[build-dependencies]
+tauri-plugin = { version = "2.5.1", features = ["build"] }
+tauri-ios-app-extension = { git = "https://github.com/dash-chat/tauri-ios-app-extension", rev = "d01646921db15c16ed2e55ea699c9f61b0c23786" }

@@ -1,0 +1,29 @@
+[package]
+name = "network-wake-example"
+version = "0.1.0"
+description = "Notifications from a hub on the local network, with tauri-plugin-network-wake"
+authors = ["Dash Chat"]
+edition = "2021"
+publish = false
+
+[lib]
+name = "network_wake_example_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Apple has not granted the Local Push entitlement yet. Build with
+# --no-default-features once it has.
+default = ["vpn-stand-in"]
+vpn-stand-in = ["tauri-plugin-network-wake/vpn-stand-in"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-network-wake = { path = "../../.." }
+# The dash-chat fork (branch dashchat), for `show`.
+tauri-plugin-notification = { git = "https://github.com/dash-chat/tauri-plugin-notification", rev = "8ffe2160319be276a4d4e89a1199e4792fbab706" }
+tokio = { version = "1", features = ["rt", "net", "io-util", "time"] }
+
+[workspace]

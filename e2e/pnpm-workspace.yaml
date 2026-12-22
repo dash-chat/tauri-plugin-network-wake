@@ -1,0 +1,6 @@
+# None of these need their install scripts here.
+allowBuilds:
+  appium: false
+  edgedriver: false
+  esbuild: false
+  geckodriver: false

@@ -1,0 +1,5 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "Choose the networks the app's background handler runs on, stop watching them, and read whether it runs."
+permissions = ["allow-watch", "allow-unwatch", "allow-status"]

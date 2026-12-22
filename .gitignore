@@ -1,0 +1,7 @@
+/target
+/node_modules
+/dist-js
+Cargo.lock
+/.tauri
+/e2e/node_modules
+/e2e/.cache

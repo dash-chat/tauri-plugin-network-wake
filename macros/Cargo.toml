@@ -1,0 +1,14 @@
+[package]
+name = "tauri-plugin-network-wake-macros"
+version = "0.1.0"
+authors = ["Dash Chat"]
+description = "The attributes that export an app's handlers to tauri-plugin-network-wake."
+edition = "2021"
+license = "MIT"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
